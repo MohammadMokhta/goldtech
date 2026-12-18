@@ -156,6 +156,14 @@ class OrderRepositoryImpl @Inject constructor(
             if (order.status != from.name) throw IllegalStateException("وضعیت سفارش تغییر کرده است. صفحه را تازه کنید.")
             val now = System.currentTimeMillis()
             dao.updateOrderStatus(orderId, to.name, now)
+            if (to == OrderStatus.CANCELLED) {
+                // Cancelled orders release their reserved stock back to the catalog.
+                order.items.forEach { item ->
+                    dao.getProduct(item.productId)?.let { product ->
+                        dao.setProductStock(product.id, product.stock + item.quantity)
+                    }
+                }
+            }
             dao.insertNotification(
                 NotificationEntity(
                     "ntf_${UUID.randomUUID()}", order.userId, "وضعیت سفارش تغییر کرد",

@@ -288,7 +288,7 @@ class DatabaseSeeder @Inject constructor(private val dao: GoldTechDao) {
             notify("ntf_4", admin.id, "درخواست تأیید تکنسین", "رضا احمدی مدارک احراز هویت خود را ارسال کرده و در انتظار بررسی است.", "TECHNICIAN", false, techPending.id, 2 * day),
             notify("ntf_5", admin.id, "آگهی در انتظار تأیید", "آگهی «پرس هیدرولیک ۶۰ تن دست دوم» برای انتشار نیاز به تأیید دارد.", "LISTING", false, "lst_3", day),
             notify("ntf_6", tech.id, "کار جدید در منطقه شما", "درخواست تعمیر کمپرسور اسکرو در تهران ثبت شده است.", "SERVICE", false, "srv_1", 5 * hour),
-            notify("ntf_7", tech.id, "کار جدید به شما تخصیص یافت", "درخواست نصب دستگاه جوش به شما تخصیص داده شد.", "SERVICE", false, "srv_2_detail", 3 * hour)
+            notify("ntf_7", tech.id, "کار جدید به شما تخصیص یافت", "درخواست نصب دستگاه جوش به شما تخصیص داده شد.", "SERVICE", false, "srv_2", 3 * hour)
         ).forEach { dao.insertNotification(it) }
 
         // ---------- Audit logs ----------
